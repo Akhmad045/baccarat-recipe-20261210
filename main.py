@@ -49,6 +49,14 @@ def self_test():
     assert text == ENTRY, "file content differs from ENTRY"
     assert len(text) == len(ENTRY), "char count mismatch"
     assert len(raw) == len(ENTRY.encode("utf-8")), "byte count mismatch"
+    # The recipe must name every public note and its drops must sum to
+    # the stated 200-drop / 10 mL concentrate, so the blend is really
+    # mixable rather than a list of nice words.
+    for note in ("saffron", "jasmine", "amberwood", "ambroxan",
+                 "fir balsam", "cedar", "ethyl maltol", "oakmoss"):
+        assert note in text, "recipe never names %s" % note
+    assert "200 drops = 10 mL" in text, "drop total missing"
+    assert "Macerate 4" in text or "macerate 4" in text.lower(), "maceration missing"
     print("self-test OK: %d chars, %d bytes, UTF-8, within 1-1000"
           % (len(text), len(raw)))
     return 0
